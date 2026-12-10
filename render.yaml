@@ -1,12 +1,10 @@
 services:
-
-- type: web
-  name: wave-chat-x
-  runtime: node
-  plan: free
-  buildCommand: npm install
-  startCommand: npm start
-  healthCheckPath: /
-  envVars:
-  - key: NODE_ENV
-    value: production
+  - type: web
+    name: wave-chat-x
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
